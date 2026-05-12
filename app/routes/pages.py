@@ -16,4 +16,12 @@ async def root():
 @router.get("/chat-app", response_class=HTMLResponse, tags=["pages"])
 async def chat_app(request: Request):
     """Serve the chat UI page."""
-    return templates.TemplateResponse(request, name="chat.html", context={})
+    # Define available models to be passed to the template
+    models = [
+        {"id": "sarvam-105b", "name": "Sarvam 105B"},
+        {"id": "sarvam-30b", "name": "Sarvam 30B"},
+        {"id": "gemini-2.5-flash", "name": "Gemini 2.5 Flash"},
+        {"id": "gemini-1.5-pro", "name": "Gemini 1.5 Pro"},
+        {"id": "compare", "name": "Compare All"},
+    ]
+    return templates.TemplateResponse(request, name="chat.html", context={"models": models})

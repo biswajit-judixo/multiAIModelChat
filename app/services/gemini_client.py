@@ -26,6 +26,7 @@ class GeminiAPIClient(TranslationProvider):
         try:
             # Use the specified model if provided, otherwise use the default
             current_model = genai.GenerativeModel(model) if model and model != self.default_model_name else self.model
+            print(f"Using Gemini model: {current_model.model_name}")
             response = current_model.generate_content(text)
             return {
                 "response": response.text,
